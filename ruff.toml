@@ -1,0 +1,17 @@
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PL"]
+ignore = [
+    "PLR2004",  # magic value comparisons — OK in tests and config defaults
+    "PLR0913",  # too many arguments — API methods naturally have many keyword params
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
